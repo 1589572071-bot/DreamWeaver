@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamWeaver</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-nav">
+        <button class="tab-button active" data-tab="dream">DREAM</button>
+        <button class="tab-button" data-tab="memory">MEMORY</button>
+        <button class="tab-button" data-tab="garden">GARDEN</button>
+        <button class="tab-button" data-tab="info">INFO</button>
+      </header>
+
+      <main class="tabs">
+        <section id="tab-dream" class="tab active">
+          <div class="ai-pill">
+            <div class="ai-dot"></div>
+            <span>Gemini</span>
+          </div>
+
+          <div class="dream-canvas">
+            <canvas id="particleCanvas" width="640" height="420"></canvas>
+          </div>
+
+          <div class="dialogue">
+            <div class="dialogue-header">
+              <h2>说实话…</h2>
+              <div class="status" id="dreamStatus">等待开始</div>
+            </div>
+            <div class="conversation" id="conversation"></div>
+            <textarea
+              id="manualInput"
+              placeholder="若无法语音输入，可在此输入梦境片段…"
+            ></textarea>
+            <div class="controls">
+              <button id="recordBtn">开始倾听</button>
+              <button id="pauseBtn" class="ghost">暂停</button>
+              <button id="stashBtn" class="ghost">暂存待完成</button>
+              <button id="endBtn" class="primary">结束梦境</button>
+            </div>
+          </div>
+
+          <div class="waveform">
+            <canvas id="waveCanvas" width="680" height="140"></canvas>
+            <div class="wave-label">语音音谱</div>
+          </div>
+        </section>
+
+        <section id="tab-memory" class="tab">
+          <div class="memory-header">
+            <h2>Memory</h2>
+            <p>整理你的梦境：已完成与待完成。</p>
+          </div>
+          <div class="memory-columns">
+            <div class="memory-column">
+              <h3>已完成</h3>
+              <div id="completedList" class="memory-list"></div>
+            </div>
+            <div class="memory-column">
+              <h3>待完成</h3>
+              <div id="pendingList" class="memory-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-garden" class="tab">
+          <div class="placeholder">
+            <h2>Garden</h2>
+            <p>该功能暂未开放，可先专注于 Dream 与 Memory。</p>
+          </div>
+        </section>
+
+        <section id="tab-info" class="tab">
+          <div class="placeholder">
+            <h2>Info</h2>
+            <p>你可以在此处放置介绍、隐私说明或引导信息。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "dreamweaver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DreamWeaver with speech, summary, and image generation API.",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "form-data": "^4.0.0",
+    "formidable": "^3.5.1"
+  }
+}

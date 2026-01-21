@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #040405;
+  color: #f2f2f2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: min(980px, 96vw);
+  padding: 28px 0 80px;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  margin-bottom: 28px;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  color: rgba(242, 242, 242, 0.6);
+  text-transform: uppercase;
+  cursor: pointer;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.tab-button.active {
+  color: #ffffff;
+}
+
+.tabs {
+  position: relative;
+}
+
+.tab {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.tab.active {
+  display: flex;
+}
+
+.ai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 10, 12, 0.6);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 16px;
+}
+
+.ai-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #31d58f;
+  box-shadow: 0 0 12px rgba(49, 213, 143, 0.6);
+}
+
+.dream-canvas {
+  width: min(760px, 90vw);
+  background: radial-gradient(circle, rgba(35, 46, 82, 0.8) 0%, rgba(8, 9, 18, 0.2) 60%, rgba(0, 0, 0, 0) 100%);
+  border-radius: 24px;
+  padding: 18px;
+}
+
+#particleCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+}
+
+.dialogue {
+  width: min(720px, 92vw);
+  background: rgba(8, 8, 12, 0.6);
+  border-radius: 22px;
+  padding: 20px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dialogue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dialogue-header h2 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.status {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 240px;
+  overflow: auto;
+  padding-right: 8px;
+  margin-bottom: 14px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+.bubble.user {
+  background: rgba(60, 76, 118, 0.7);
+  align-self: flex-end;
+}
+
+.bubble.ai {
+  background: rgba(255, 255, 255, 0.1);
+  align-self: flex-start;
+}
+
+textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  background: rgba(6, 6, 8, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(9, 10, 16, 0.9);
+  color: #f2f2f2;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+button.primary {
+  background: #2d8cff;
+  border-color: transparent;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+.waveform {
+  width: min(760px, 92vw);
+  position: relative;
+  background: rgba(7, 7, 10, 0.7);
+  border-radius: 20px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#waveCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wave-label {
+  position: absolute;
+  bottom: 10px;
+  right: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.memory-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.memory-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  width: min(900px, 95vw);
+}
+
+.memory-column h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.memory-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(15, 18, 28, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.memory-card h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.memory-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.memory-card .meta {
+  margin-top: 10px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.memory-card button {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.placeholder {
+  text-align: center;
+  padding: 80px 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.placeholder h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .top-nav {
+    gap: 18px;
+    letter-spacing: 0.2em;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
